@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Talks Event Schedule</title>
+    <style>body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+main {
+    padding: 20px;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-section {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#categorySearch {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 70%;
+    max-width: 300px;
+}
+
+#searchButton, #resetButton {
+    padding: 8px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+#searchButton:hover, #resetButton:hover {
+    background-color: #0056b3;
+}
+
+.talk, .lunch-break {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.talk h3 {
+    margin-top: 0;
+    color: #007bff;
+}
+
+.talk p {
+    margin: 5px 0;
+}
+
+.talk .category, .talk .speakers {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.lunch-break {
+    background-color: #ffeeba;
+    border-color: #ffc107;
+    text-align: center;
+    font-weight: bold;
+    color: #856404;
+}
+
+.time {
+    font-weight: bold;
+    color: #555;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    #categorySearch {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    #searchButton, #resetButton {
+        width: 45%;
+        margin-left: 0;
+        margin-right: 10px;
+    }
+    #searchButton:last-child, #resetButton:last-child {
+        margin-right: 0;
+    }
+}</style>
+</head>
+<body>
+    <header>
+        <h1>Technical Talks Event</h1>
+        <p>Date: Friday, February 21, 2026</p>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <input type="text" id="categorySearch" placeholder="Search by category (e.g., AI, Node.js)">
+            <button id="searchButton">Search</button>
+            <button id="resetButton">Reset</button>
+        </section>
+
+        <section id="schedule">
+            <h2>Event Schedule</h2>
+            <!-- Talks and lunch break will be injected here by JavaScript -->
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Technical Talks Event</p>
+    </footer>
+
+    <script>document.addEventListener('DOMContentLoaded', () => {
+    const talks = [
+        {
+            title: "The Future of AI in Web Development",
+            speakers: ["Dr. Ada Lovelace"],
+            category: ["AI", "Web Development"],
+            duration: 60, // minutes
+            description: "An insightful look into how artificial intelligence is shaping the future of web development, from intelligent interfaces to automated code generation."
+        },
+        {
+            title: "Mastering Node.js Performance",
+            speakers: ["John Doe", "Jane Smith"],
+            category: ["Node.js", "Performance", "Backend"],
+            duration: 60,
+            description: "Dive deep into advanced Node.js techniques for optimizing application performance and scalability."
+        },
+        {
+            title: "Modern CSS Techniques for Responsive Design",
+            speakers: ["Emily White"],
+            category: ["CSS", "Frontend", "Design"],
+            duration: 60,
+            description: "Explore the latest CSS features and best practices for creating stunning, responsive user interfaces across all devices."
+        },
+        {
+            title: "Demystifying JavaScript Event Loop",
+            speakers: ["Robert Green"],
+            category: ["JavaScript", "Fundamentals"],
+            duration: 60,
+            description: "Understand the core mechanics of JavaScript's event loop and how it impacts asynchronous programming."
+        },
+        {
+            title: "Building Microservices with Express.js",
+            speakers: ["Sarah Brown", "David Lee"],
+            category: ["Node.js", "Microservices", "Backend"],
+            duration: 60,
+            description: "Learn how to design and implement robust microservices architectures using Express.js."
+        },
+        {
+            title: "Introduction to WebAssembly",
+            speakers: ["Michael Blue"],
+            category: ["WebAssembly", "Performance"],
+            duration: 60,
+            description: "Get started with WebAssembly and discover its potential for high-performance web applications."
+        }
+    ];
+
+    const scheduleContainer = document.getElementById('schedule');
+    const categorySearchInput = document.getElementById('categorySearch');
+    const searchButton = document.getElementById('searchButton');
+    const resetButton = document.getElementById('resetButton');
+
+    const eventStartTime = new Date();
+    eventStartTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+    function formatTime(date) {
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderSchedule(filterCategory = '') {
+        scheduleContainer.innerHTML = '<h2>Event Schedule</h2>';
+        let currentTime = new Date(eventStartTime);
+        let talkCounter = 0;
+
+        talks.forEach((talk, index) => {
+            const talkCategories = talk.category.map(cat => cat.toLowerCase());
+            const filter = filterCategory.toLowerCase();
+
+            if (filterCategory === '' || talkCategories.includes(filter)) {
+                // Add talk
+                const talkEndTime = new Date(currentTime.getTime() + talk.duration * 60 * 1000);
+                
+                const talkElement = document.createElement('div');
+                talkElement.classList.add('talk');
+                talkElement.innerHTML = `
+                    <span class="time">${formatTime(currentTime)} - ${formatTime(talkEndTime)}</span>
+                    <h3>${talk.title}</h3>
+                    <p class="speakers"><strong>Speakers:</strong> ${talk.speakers.join(', ')}</p>
+                    <p class="category"><strong>Category:</strong> ${talk.category.join(', ')}</p>
+                    <p>${talk.description}</p>
+                `;
+                scheduleContainer.appendChild(talkElement);
+                currentTime = new Date(talkEndTime.getTime());
+
+                talkCounter++;
+                
+                // Add 10-minute transition after each talk, except the last one
+                if (talkCounter < 6) { // There are 6 talks in total, so 5 transitions and 1 lunch break
+                    currentTime = new Date(currentTime.getTime() + 10 * 60 * 1000); // Add 10 mins transition
+                }
+
+                // Add lunch break after 3rd talk (0-indexed 2nd talk + transition)
+                if (talkCounter === 3) {
+                    const lunchStartTime = new Date(currentTime.getTime());
+                    const lunchEndTime = new Date(lunchStartTime.getTime() + 60 * 60 * 1000); // 1 hour lunch
+                    const lunchElement = document.createElement('div');
+                    lunchElement.classList.add('lunch-break');
+                    lunchElement.innerHTML = `
+                        <span class="time">${formatTime(lunchStartTime)} - ${formatTime(lunchEndTime)}</span>
+                        <p>LUNCH BREAK (1 hour)</p>
+                    `;
+                    scheduleContainer.appendChild(lunchElement);
+                    currentTime = new Date(lunchEndTime.getTime());
+                }
+            }
+        });
+
+        if (scheduleContainer.children.length === 1) { // Only the H2 title is present
+            const noResults = document.createElement('p');
+            noResults.textContent = 'No talks found for this category.';
+            scheduleContainer.appendChild(noResults);
+        }
+    }
+
+    searchButton.addEventListener('click', () => {
+        renderSchedule(categorySearchInput.value);
+    });
+
+    resetButton.addEventListener('click', () => {
+        categorySearchInput.value = '';
+        renderSchedule();
+    });
+
+    // Initial render
+    renderSchedule();
+});
+</script>
+</body>
+</html>
